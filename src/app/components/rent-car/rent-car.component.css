@@ -1,0 +1,50 @@
+.content-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  background: linear-gradient(90deg, #F8FAFC, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.amount {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.form-container {
+  padding: 2.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.error {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}

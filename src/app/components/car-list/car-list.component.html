@@ -1,0 +1,32 @@
+<header>
+  <h1>Available Vehicles</h1>
+  <p>Choose your perfect ride for the next adventure.</p>
+</header>
+
+<div class="loading" *ngIf="loading">
+  <div class="spinner"></div>
+</div>
+
+<div class="grid-container" *ngIf="!loading">
+  <div class="car-card card" *ngFor="let car of cars">
+    <div class="car-info">
+      <h3>{{ car.make }} {{ car.model }}</h3>
+      <p class="year">{{ car.year }}</p>
+      
+      <div class="price">
+        <span class="amount">${{ car.pricePerDay }}</span> <span class="per-day">/ day</span>
+      </div>
+
+      <div class="status" [class.available]="car.available" [class.unavailable]="!car.available">
+        {{ car.available ? 'Available' : 'Currently Rented' }}
+      </div>
+    </div>
+    
+    <button *ngIf="car.available" class="primary-btn" [routerLink]="['/rent', car.id]">
+      Rent Now
+    </button>
+    <button *ngIf="!car.available" class="primary-btn disabled" disabled>
+      Unavailable
+    </button>
+  </div>
+</div>

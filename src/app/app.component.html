@@ -1,0 +1,15 @@
+<div class="container" *ngIf="isLoggedIn" style="margin-bottom: 20px;">
+    <header style="border-bottom: none; padding-bottom: 0; margin-bottom: 0; text-align: left;">
+        <h1 style="display: inline-block; font-size: 24px;">One Car Rental</h1>
+        <div style="float: right;">
+            <a routerLink="/cars" class="secondary-btn" style="text-decoration: none; margin-right: 10px;">Cars</a>
+            <a routerLink="/dashboard" class="secondary-btn" style="text-decoration: none; margin-right: 10px;">My Rentals</a>
+            <button (click)="logout()" class="primary-btn" style="padding: 8px 16px;">Logout</button>
+        </div>
+        <div style="clear: both;"></div>
+    </header>
+</div>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

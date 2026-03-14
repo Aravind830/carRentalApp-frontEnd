@@ -1,0 +1,37 @@
+<header>
+  <h1>My Reservations</h1>
+  <p>Track your past and upcoming car rentals.</p>
+</header>
+
+<div class="loading" *ngIf="loading">
+  <div class="spinner"></div>
+</div>
+
+<div class="no-data card" *ngIf="!loading && rentals.length === 0">
+  <p>You haven't made any reservations yet.</p>
+  <button class="primary-btn" routerLink="/cars">Browse Cars</button>
+</div>
+
+<div class="grid-container" *ngIf="!loading && rentals.length > 0">
+  <div class="rental-card card" *ngFor="let rental of rentals">
+    <div class="car-info" *ngIf="rental.car">
+      <h3>{{ rental.car.make }} {{ rental.car.model }}</h3>
+      <p class="year">{{ rental.car.year }}</p>
+    </div>
+    
+    <div class="rental-details">
+      <div class="detail-row">
+        <span>Pick-up:</span>
+        <strong>{{ rental.startDate }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Drop-off:</span>
+        <strong>{{ rental.endDate }}</strong>
+      </div>
+      <div class="detail-row total">
+        <span>Total Cost:</span>
+        <strong>${{ rental.totalCost }}</strong>
+      </div>
+    </div>
+  </div>
+</div>

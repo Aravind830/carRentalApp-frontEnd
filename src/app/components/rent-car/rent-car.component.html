@@ -1,0 +1,36 @@
+<div class="container">
+  <header>
+    <h1>Complete Your Reservation</h1>
+    <p *ngIf="car">You selected: {{ car.make }} {{ car.model }} ({{ car.year }}) - <span class="amount">${{ car.pricePerDay }}</span>/day</p>
+  </header>
+
+  <div class="form-container card">
+    <div class="error" *ngIf="error">{{ error }}</div>
+    
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" [(ngModel)]="user.name" required placeholder="John Doe">
+      </div>
+      
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" [(ngModel)]="user.email" required placeholder="john@example.com">
+      </div>
+
+      <div class="form-group">
+        <label>Pick-up Date</label>
+        <input type="date" name="startDate" [(ngModel)]="rental.startDate" required>
+      </div>
+
+      <div class="form-group">
+        <label>Drop-off Date</label>
+        <input type="date" name="endDate" [(ngModel)]="rental.endDate" required>
+      </div>
+
+      <button type="submit" class="primary-btn" [disabled]="loading || !car">
+        {{ loading ? 'Processing...' : 'Confirm Reservation' }}
+      </button>
+    </form>
+  </div>
+</div>
