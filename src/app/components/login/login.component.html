@@ -3,27 +3,27 @@
         <h1>One Car Rental</h1>
         <p>Premium cars at your fingertips.</p>
         <div class="login-role-selector" style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
-            <button (click)="isLoginView = true" [style.background-color]="isLoginView ? 'var(--accent-color)' : 'transparent'" [style.color]="isLoginView ? 'white' : 'var(--text-color-main)'" class="secondary-btn" style="border-radius: 8px; padding: 10px 20px; border-color: var(--border-color);">Login</button>
-            <button (click)="isLoginView = false" [style.background-color]="!isLoginView ? 'var(--accent-color)' : 'transparent'" [style.color]="!isLoginView ? 'white' : 'var(--text-color-main)'" class="secondary-btn" style="border-radius: 8px; padding: 10px 20px; border-color: var(--border-color);">Register</button>
+            <button (click)="isLoginView = true" [disabled]="isLoading" [style.background-color]="isLoginView ? 'var(--accent-color)' : 'transparent'" [style.color]="isLoginView ? 'white' : 'var(--text-color-main)'" class="secondary-btn" style="border-radius: 8px; padding: 10px 20px; border-color: var(--border-color);">Login</button>
+            <button (click)="isLoginView = false" [disabled]="isLoading" [style.background-color]="!isLoginView ? 'var(--accent-color)' : 'transparent'" [style.color]="!isLoginView ? 'white' : 'var(--text-color-main)'" class="secondary-btn" style="border-radius: 8px; padding: 10px 20px; border-color: var(--border-color);">Register</button>
         </div>
     </header>
     
     <section class="input-section" *ngIf="isLoginView">
         <label>Email</label>
-        <input type="text" [(ngModel)]="loginData.email" placeholder="e.g. john@example.com" class="text-input">
+        <input type="text" [(ngModel)]="loginData.email" [disabled]="isLoading" placeholder="e.g. john@example.com" class="text-input">
         <label style="margin-top: 15px;">Password</label>
-        <input type="password" [(ngModel)]="loginData.password" placeholder="Password" class="text-input">
-        <button (click)="login()" class="primary-btn" style="margin-top: 20px; width: 100%;">Login</button>
+        <input type="password" [(ngModel)]="loginData.password" [disabled]="isLoading" placeholder="Password" class="text-input">
+        <button (click)="login()" [disabled]="isLoading" class="primary-btn" style="margin-top: 20px; width: 100%;">{{ isLoading ? 'Processing...' : 'Login' }}</button>
         <p *ngIf="errorMessage" class="error-text" style="text-align: center;">{{ errorMessage }}</p>
     </section>
 
     <section class="input-section" *ngIf="!isLoginView">
         <h2>Register</h2>
         <label>Email</label>
-        <input type="text" [(ngModel)]="registerData.email" placeholder="Email" class="text-input">
+        <input type="text" [(ngModel)]="registerData.email" [disabled]="isLoading" placeholder="Email" class="text-input">
         <label>Password</label>
-        <input type="password" [(ngModel)]="registerData.password" placeholder="Password" class="text-input">
-        <button (click)="register()" class="primary-btn" style="margin-top: 20px; width: 100%;">Create Account</button>
+        <input type="password" [(ngModel)]="registerData.password" [disabled]="isLoading" placeholder="Password" class="text-input">
+        <button (click)="register()" [disabled]="isLoading" class="primary-btn" style="margin-top: 20px; width: 100%;">{{ isLoading ? 'Processing...' : 'Create Account' }}</button>
         <p *ngIf="errorMessage" class="error-text" style="text-align: center;">{{ errorMessage }}</p>
         <p *ngIf="successMessage" style="color: var(--color-positive); text-align: center; font-weight: bold; margin-top: 10px;">{{ successMessage }}</p>
     </section>
