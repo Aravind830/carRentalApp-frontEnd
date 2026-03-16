@@ -30,7 +30,8 @@ export interface Rental {
   providedIn: 'root'
 })
 export class ApiService {
-  private baseUrl = 'https://carrentalapp-584v.onrender.com/api';
+  // private baseUrl = 'https://carrentalapp-584v.onrender.com/api';
+  private baseUrl = 'http://localhost:8081/api';
 
   constructor(private http: HttpClient) { }
 

@@ -17,16 +17,20 @@ export class LoginComponent {
   registerData = { email: '', password: '' };
   errorMessage = '';
   successMessage = '';
+  isLoading = false;
 
   constructor(private authService: AuthService, private router: Router) {}
 
   login() {
     this.errorMessage = '';
+    this.isLoading = true;
     this.authService.login(this.loginData).subscribe({
       next: () => {
+        this.isLoading = false;
         this.router.navigate(['/cars']);
       },
       error: () => {
+        this.isLoading = false;
         this.errorMessage = 'Invalid credentials';
       }
     });
@@ -35,12 +39,15 @@ export class LoginComponent {
   register() {
     this.errorMessage = '';
     this.successMessage = '';
+    this.isLoading = true;
     this.authService.register(this.registerData).subscribe({
       next: (res) => {
+        this.isLoading = false;
         this.successMessage = 'Registered successfully! Please login.';
         this.isLoginView = true;
       },
       error: (err) => {
+        this.isLoading = false;
         this.errorMessage = err.error || 'Registration failed';
       }
     });

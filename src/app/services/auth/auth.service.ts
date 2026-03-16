@@ -7,7 +7,8 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'https://carrentalapp-584v.onrender.com/api/auth';
+  // private apiUrl = 'https://carrentalapp-584v.onrender.com/api/auth';
+  private apiUrl = 'http://localhost:8081/api/auth'
   
   constructor(private http: HttpClient) {}
 
